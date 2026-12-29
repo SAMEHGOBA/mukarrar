@@ -9,17 +9,18 @@
 
 ## التحديث
 
-الإصدار 1.5 مفيهوش تحديث جوه التطبيق: التطبيق مش بيسأل GitHub ولا أي سيرفر عن إصدار أحدث، ومش طالب صلاحية الإنترنت أصلاً، فمش قادر يتصل بالشبكة. أي إصدار جديد هينزل هنا في صفحة Releases، وهتحتاج تنزّله وتثبّته بيدك.
+الإصدار 1.6 فيه فحص تحديث جوه التطبيق: بيسأل GitHub عن آخر إصدار، ولو لقى واحد أحدث بينزّله، ويتأكد من البصمة قبل ما يسلّمه لمثبّت النظام.
 
-This build has no in-app updater: it does not check GitHub or any server for a newer version, and it does not even hold the INTERNET permission. Every update has to be downloaded from Releases and installed by hand.
+**بس البيلد ده مش طالب صلاحية الإنترنت.** المانيفست بتاع 1.6 فيه `REQUEST_INSTALL_PACKAGES` بس، ومفيهوش `android.permission.INTERNET`، فالسؤال عن التحديث مش هيوصل لجيت هاب وهيفشل في السكات. الفحص محتاج بيلد فيه الصلاحية دي.
 
 ## الصلاحيات
 
 - `MANAGE_EXTERNAL_STORAGE` و`READ_EXTERNAL_STORAGE`: عشان يقدر يقرا الملفات على الجهاز ويقارنها.
 - `FOREGROUND_SERVICE` و`FOREGROUND_SERVICE_DATA_SYNC` و`WAKE_LOCK`: الفحص بيكمل في الخلفية من غير ما الشاشة تفضل مفتوحة.
 - `POST_NOTIFICATIONS`: إشعار بيتابَع بيه الفحص.
+- `REQUEST_INSTALL_PACKAGES`: عشان مثبّت النظام يستلم ملف التحديث بعد ما البصمة تتأكد.
 
-مفيش صلاحية إنترنت، ومفيش أي حاجة بتترفع على أي سيرفر.
+مفيش صلاحية إنترنت في 1.6، ومفيش أي حاجة بتترفع على أي سيرفر.
 
 ## السورس
 
